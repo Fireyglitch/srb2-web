@@ -109,6 +109,22 @@ async function seedDefaultSaves(FS) {
   return installed;
 }
 
+async function seedDefaultControls(FS) {
+  var destinationPath = "/addons/userdata/config.cfg";
+  if (FS.analyzePath(destinationPath).exists) {
+    return false;
+  }
+
+  var controlsUrl = new URL("assets/default-controls/config.cfg", document.baseURI);
+  var controlsResponse = await fetch(controlsUrl.href);
+  if (!controlsResponse.ok) {
+    throw new Error(`Default controls request failed: ${controlsResponse.status} ${controlsResponse.statusText}`);
+  }
+
+  FS.writeFile(destinationPath, new Uint8Array(await controlsResponse.arrayBuffer()));
+  return true;
+}
+
 async function keepAlive() {
   if (navigator.requestWakeLock) {
     await navigator.requestWakeLock("screen");
@@ -294,7 +310,8 @@ async function initGame() {
       try {
         ensureUserDataTree();
         var installedSaves = await seedDefaultSaves(FS);
-        if (installedSaves > 0) {
+        var installedControls = await seedDefaultControls(FS);
+        if (installedSaves > 0 || installedControls) {
           await new Promise((resolve, reject) => {
             FS.syncfs(false, (syncError) => {
               if (syncError) {
