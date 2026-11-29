@@ -110,11 +110,12 @@ async function seedDefaultSaves(FS) {
 }
 
 async function seedDefaultControls(FS) {
-  var destinationPath = "/addons/userdata/config.cfg";
-  if (FS.analyzePath(destinationPath).exists) {
+  var markerPath = "/addons/userdata/.srb2web-default-controls-v1";
+  if (FS.analyzePath(markerPath).exists) {
     return false;
   }
 
+  var destinationPath = "/addons/userdata/config.cfg";
   var controlsUrl = new URL("assets/default-controls/config.cfg", document.baseURI);
   var controlsResponse = await fetch(controlsUrl.href);
   if (!controlsResponse.ok) {
@@ -122,6 +123,7 @@ async function seedDefaultControls(FS) {
   }
 
   FS.writeFile(destinationPath, new Uint8Array(await controlsResponse.arrayBuffer()));
+  FS.writeFile(markerPath, new Uint8Array([49]));
   return true;
 }
 

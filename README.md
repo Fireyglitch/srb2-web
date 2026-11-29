@@ -105,7 +105,7 @@ GitHub Pages has a 1 GB published-site limit, and browser storage can also run o
 
 A public model pack is included in `web-assets/models` with its index at `web-assets/models.dat` (about 498 MiB). These files are publicly downloadable and are included only with permission to redistribute them. The pack is not downloaded automatically. To install it in this browser, open the File Manager, choose **Import my cloud files**, paste `https://fireyglitch.github.io/srb2-web/assets/model-pack-manifest.json`, then choose **3D models** and confirm the download. This stores the model files in this browser's SRB2 data; allow enough browser storage for about 498 MiB.
 
-The site also bundles a sanitized `config.cfg` in `web-assets/default-controls/config.cfg`. It contains only keyboard, mouse, and controller bindings from your installed game configuration. It is copied to `/addons/userdata/config.cfg` only when that browser does not already have a config file, so existing control changes are preserved. Player names, server settings, tokens, and other unrelated settings are not bundled.
+The site also bundles a sanitized `config.cfg` in `web-assets/default-controls/config.cfg`. It contains only keyboard, mouse, and controller bindings from your installed game configuration. On the first launch with the control marker absent, it replaces `/addons/userdata/config.cfg` with those bindings. The marker prevents later browser control changes from being overwritten on future launches. Player names, server settings, tokens, and other unrelated settings are not bundled.
 
 Other personal files can be stored in a separate public Cloudflare R2 bucket and imported selectively.
 
